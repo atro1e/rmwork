@@ -1,0 +1,51 @@
+# Managed by keil-clangd (keep this line for auto-sync)
+# Source: MDK-ARM/STM32F746I.uvprojx | Target: STM32F746I Configuration | Device: STM32F746IGTx | CPU: Cortex-M7
+CompileFlags:
+  CompilationDatabase: None
+  Remove:
+    - --target=*
+  Add:
+    - '--target=arm-none-eabi'
+    - '-mcpu=cortex-m7'
+    - '-mthumb'
+    - '-mfpu=fpv5-d16'
+    - '-mfloat-abi=hard'
+    - '-nostdinc'
+    - '-Id:/rm/rmwork/week4/开发资料/W25Q64/测试程序/网络代码参考/STM32 W25QXX_DataFlash_Board-Demo/W25QXX_DataFlash_Board-Demo/Open746I-C/2.QuadSPI-W25QXX/Inc'
+    - '-Id:/rm/rmwork/week4/开发资料/W25Q64/测试程序/网络代码参考/STM32 W25QXX_DataFlash_Board-Demo/W25QXX_DataFlash_Board-Demo/Open746I-C/2.QuadSPI-W25QXX/Drivers/STM32F7xx_HAL_Driver/Inc'
+    - '-Id:/rm/rmwork/week4/开发资料/W25Q64/测试程序/网络代码参考/STM32 W25QXX_DataFlash_Board-Demo/W25QXX_DataFlash_Board-Demo/Open746I-C/2.QuadSPI-W25QXX/Drivers/STM32F7xx_HAL_Driver/Inc/Legacy'
+    - '-Id:/rm/rmwork/week4/开发资料/W25Q64/测试程序/网络代码参考/STM32 W25QXX_DataFlash_Board-Demo/W25QXX_DataFlash_Board-Demo/Open746I-C/2.QuadSPI-W25QXX/Drivers/CMSIS/Include'
+    - '-Id:/rm/rmwork/week4/开发资料/W25Q64/测试程序/网络代码参考/STM32 W25QXX_DataFlash_Board-Demo/W25QXX_DataFlash_Board-Demo/Open746I-C/2.QuadSPI-W25QXX/Drivers/CMSIS/Device/ST/STM32F7xx/Include'
+    - '-Id:/rm/rmwork/week4/开发资料/W25Q64/测试程序/网络代码参考/STM32 W25QXX_DataFlash_Board-Demo/W25QXX_DataFlash_Board-Demo/Open746I-C/2.QuadSPI-W25QXX/BSP'
+    - '-DUSE_HAL_DRIVER'
+    - '-DSTM32F746xx'
+    - '-D__packed=__attribute__((packed))'
+    - '-D__align(x)=__attribute__((aligned(x)))'
+    - '-D__irq='
+    - '-D__svc(x)='
+    - '-D__value_in_regs='
+    - '-D__pure='
+    - '-D__writeonly='
+    - '-Wno-unknown-pragmas'
+    - '-Wno-unused-command-line-argument'
+---
+If:
+  PathMatch: .*\.[ch]$
+CompileFlags:
+  Add:
+    - '-xc'
+    - '-std=gnu99'
+    - '-isystem'
+    - 'C:/Users/atroie/AppData/Local/Keil_v5/ARM/ARMCLANG/include'
+---
+If:
+  PathMatch: .*\.(cpp|cc|cxx|hpp|hh|hxx)$
+CompileFlags:
+  Add:
+    - '-std=gnu++17'
+    - '-D__ARMCOMPILER_LIBCXX=1'
+    - '-D__ARMCOMPILER_VERSION=6240000'
+    - '-isystem'
+    - 'C:/Users/atroie/AppData/Local/Keil_v5/ARM/ARMCLANG/include/libcxx'
+    - '-isystem'
+    - 'C:/Users/atroie/AppData/Local/Keil_v5/ARM/ARMCLANG/include'
