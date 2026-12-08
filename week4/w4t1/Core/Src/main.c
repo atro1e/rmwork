@@ -21,8 +21,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include <string.h>
 #include <stdio.h>
+#include <string.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -98,9 +98,10 @@ int main(void) {
 
   HAL_Delay(150); // 等待LM75A 稳定初始化
   while (HAL_I2C_IsDeviceReady(&hi2c1, (0x48 << 1), 3, 100) != HAL_OK) {
-  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13,GPIO_PIN_RESET); // 保证初始化成功,未成功就亮故障灯
+    HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13,
+                      GPIO_PIN_RESET); // 保证初始化成功,未成功就亮故障灯
   }
-  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13,GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
 
   /* USER CODE END 2 */
 
@@ -249,21 +250,19 @@ static void MX_GPIO_Init(void) {
 }
 
 /* USER CODE BEGIN 4 */
-float Temperture_I2CFromLM75A(uint8_t *buff_arr)
-{
+float Temperture_I2CFromLM75A(uint8_t *buff_arr) {
   if (HAL_I2C_IsDeviceReady(&hi2c1, 0x48 << 1, 3, 100) != HAL_OK) {
     HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET);
-  }else {
+  } else {
     HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
   }
-  HAL_I2C_Mem_Read(&hi2c1, 0x48 << 1, 0x00, I2C_MEMADD_SIZE_8BIT, buff_arr, 2, 100);
-  
+  HAL_I2C_Mem_Read(&hi2c1, 0x48 << 1, 0x00, I2C_MEMADD_SIZE_8BIT, buff_arr, 2,
+                   100);
+
   int16_t raw_data = (buff_arr[0] << 8) | buff_arr[1];
   raw_data = raw_data >> 5;
   float temperature = raw_data * 0.125f;
   return temperature;
-
-  
 }
 
 /* USER CODE END 4 */
