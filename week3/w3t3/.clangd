@@ -30,12 +30,23 @@ CompileFlags:
     - '-D__writeonly='
     - '-Wno-unknown-pragmas'
     - '-Wno-unused-command-line-argument'
+Diagnostics:
+  UnusedIncludes: None
 ---
 If:
-  PathMatch: .*\.[ch]$
+  PathMatch: .*\.c$
 CompileFlags:
   Add:
     - '-xc'
+    - '-std=gnu99'
+    - '-isystem'
+    - 'C:/Users/atroie/AppData/Local/Keil_v5/ARM/ARMCLANG/include'
+---
+If:
+  PathMatch: .*\.h$
+CompileFlags:
+  Add:
+    - '-xc-header'
     - '-std=gnu99'
     - '-isystem'
     - 'C:/Users/atroie/AppData/Local/Keil_v5/ARM/ARMCLANG/include'
@@ -51,3 +62,14 @@ CompileFlags:
     - 'C:/Users/atroie/AppData/Local/Keil_v5/ARM/ARMCLANG/include/libcxx'
     - '-isystem'
     - 'C:/Users/atroie/AppData/Local/Keil_v5/ARM/ARMCLANG/include'
+---
+If:
+  PathMatch: .*_(hal|ll)_.*\.h$
+CompileFlags:
+  Add:
+    - '-UUSE_HAL_DRIVER'
+---
+If:
+  PathMatch: (.*/)?([Dd]rivers|[Mm]iddlewares|CMSIS|cmsis)/.*
+Diagnostics:
+  Suppress: '*'
