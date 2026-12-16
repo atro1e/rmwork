@@ -14,6 +14,7 @@ CompileFlags:
     - '-Id:/rm/rmwork/week4/w4t2/Drivers/STM32F1xx_HAL_Driver/Inc/Legacy'
     - '-Id:/rm/rmwork/week4/w4t2/Drivers/CMSIS/Device/ST/STM32F1xx/Include'
     - '-Id:/rm/rmwork/week4/w4t2/Drivers/CMSIS/Include'
+    - '-Id:/rm/rmwork/week4/w4t2/MDK-ARM/RTE/_w4t2'
     - '-DUSE_HAL_DRIVER'
     - '-DSTM32F103xB'
     - '-D__packed=__attribute__((packed))'

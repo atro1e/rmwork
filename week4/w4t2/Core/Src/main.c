@@ -434,7 +434,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
       cmd_of_uart = TempOfUartInput;
       cmd_is_ready = 1;
     }
-    else if (cmd_is_ready == 1) {
+    else if (cmd_is_ready == 1 && cmd_of_uart == 3) {
       switch (TempOfUartInput) {
       case '\n':
         Flash_Buf[LocOfFlashBuf] = '\0';
