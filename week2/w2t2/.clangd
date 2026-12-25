@@ -1,4 +1,4 @@
-# Managed by keil-clangd (keep this line for auto-sync)
+# Managed by AtriCortex (keep this line for auto-sync)
 # Source: MDK-ARM/w2t2.uvprojx | Target: w2t2 | Device: STM32F103C8 | CPU: Cortex-M3
 CompileFlags:
   CompilationDatabase: None
@@ -19,11 +19,20 @@ CompileFlags:
     - '-DSTM32F103xB'
     - '-D__packed=__attribute__((packed))'
     - '-D__align(x)=__attribute__((aligned(x)))'
+    - '-D__forceinline=__inline__ __attribute__((always_inline))'
     - '-D__irq='
     - '-D__svc(x)='
     - '-D__value_in_regs='
     - '-D__pure='
     - '-D__writeonly='
+    - '-D__ESCAPE__(x)=x'
+    - '-D__dsb(x)=__builtin_arm_dsb(x)'
+    - '-D__isb(x)=__builtin_arm_isb(x)'
+    - '-D__dmb(x)=__builtin_arm_dmb(x)'
+    - '-fasm-blocks'
+    - '-D__declspec(x)='
+    - '-D__softfp='
+    - '-D__int64=long long'
     - '-Wno-unknown-pragmas'
     - '-Wno-unused-command-line-argument'
 Diagnostics:
