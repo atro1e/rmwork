@@ -28,6 +28,8 @@
   #include "tim.h"
   #include "usart.h"
   #include "CRCs.h"
+  #include <stdio.h>
+  #include "string.h"
   /* USER CODE END Includes */
 
   /* Private typedef -----------------------------------------------------------*/
@@ -59,8 +61,11 @@
   uint8_t rx_buf = 0;
   uint8_t rxOrder[3];
   uint8_t rxOrderLoc = 0;
+  volatile uint8_t isReceived = 0; 
+
 
   volatile float angleFromUart = 90;
+
   /* USER CODE END Variables */
 
   /* Definitions for InputTask */
@@ -245,6 +250,14 @@
     /* Infinite loop */
     
     for (;;) {
+      if (isReceived == 1) {
+        isReceived = 0;
+        uint8_t toSend = rxOrder[1];
+        uint8_t tx_buf[20];
+        snprintf((char*)tx_buf,sizeof(tx_buf),"Angle:%d\n",toSend);
+        HAL_UART_Transmit(&huart1, tx_buf, strlen((char *)tx_buf), 100);
+      }
+
       osDelay(1);
     }
     /* USER CODE END StartCommTask */
@@ -266,7 +279,7 @@
         LedShineNhz(1);
         break;
       case handCtrl:
-        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_RESET);  
+        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_SET);  
         break;
       case machineCtrl:
         LedShineNhz(5);
@@ -326,6 +339,7 @@
         if (rxOrderLoc >= 2 + 1) {
           if (CRC08_Verify(rxOrder,3)) { 
             angleFromUart = rxOrder[1];
+            isReceived = 1;
           }
           rxOrderLoc = 0;
         }
