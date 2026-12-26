@@ -17,6 +17,7 @@ CompileFlags:
     - '-Id:/rm/rmwork/week5/w5t1/Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3'
     - '-Id:/rm/rmwork/week5/w5t1/Drivers/CMSIS/Device/ST/STM32F1xx/Include'
     - '-Id:/rm/rmwork/week5/w5t1/Drivers/CMSIS/Include'
+    - '-Id:/rm/rmwork/week5/w5t1/Core/Inc/CRCs'
     - '-Id:/rm/rmwork/week5/w5t1/MDK-ARM/RTE/_w5t1'
     - '-DUSE_HAL_DRIVER'
     - '-DSTM32F103xB'
