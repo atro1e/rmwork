@@ -1,0 +1,83 @@
+# Managed by AtriCortex (keep this line for auto-sync)
+# Source: MDK-ARM/weekfinal_lower.uvprojx | Target: weekfinal_lower | Device: STM32F103C8 | CPU: Cortex-M3
+CompileFlags:
+  CompilationDatabase: None
+  Remove:
+    - --target=*
+  Add:
+    - '--target=arm-none-eabi'
+    - '-mcpu=cortex-m3'
+    - '-mthumb'
+    - '-nostdinc'
+    - '-Id:/rm/rmwork/weekfinal/weekfinal_lower/Core/Inc'
+    - '-Id:/rm/rmwork/weekfinal/weekfinal_lower/Drivers/STM32F1xx_HAL_Driver/Inc'
+    - '-Id:/rm/rmwork/weekfinal/weekfinal_lower/Drivers/STM32F1xx_HAL_Driver/Inc/Legacy'
+    - '-Id:/rm/rmwork/weekfinal/weekfinal_lower/Middlewares/Third_Party/FreeRTOS/Source/include'
+    - '-Id:/rm/rmwork/weekfinal/weekfinal_lower/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2'
+    - '-Id:/rm/rmwork/weekfinal/weekfinal_lower/Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3'
+    - '-Id:/rm/rmwork/weekfinal/weekfinal_lower/Drivers/CMSIS/Device/ST/STM32F1xx/Include'
+    - '-Id:/rm/rmwork/weekfinal/weekfinal_lower/Drivers/CMSIS/Include'
+    - '-Id:/rm/rmwork/weekfinal/weekfinal_lower/MDK-ARM/RTE/_weekfinal_lower'
+    - '-DUSE_HAL_DRIVER'
+    - '-DSTM32F103xB'
+    - '-D__packed=__attribute__((packed))'
+    - '-D__align(x)=__attribute__((aligned(x)))'
+    - '-D__forceinline=__inline__ __attribute__((always_inline))'
+    - '-D__irq='
+    - '-D__svc(x)='
+    - '-D__value_in_regs='
+    - '-D__pure='
+    - '-D__writeonly='
+    - '-D__ESCAPE__(x)=x'
+    - '-D__dsb(x)=__builtin_arm_dsb(x)'
+    - '-D__isb(x)=__builtin_arm_isb(x)'
+    - '-D__dmb(x)=__builtin_arm_dmb(x)'
+    - '-fasm-blocks'
+    - '-D__declspec(x)='
+    - '-D__softfp='
+    - '-D__int64=long long'
+    - '-Wno-unknown-pragmas'
+    - '-Wno-unused-command-line-argument'
+Diagnostics:
+  UnusedIncludes: None
+---
+If:
+  PathMatch: .*\.c$
+CompileFlags:
+  Add:
+    - '-xc'
+    - '-std=gnu99'
+    - '-isystem'
+    - 'C:/Users/atroie/AppData/Local/Keil_v5/ARM/ARMCLANG/include'
+---
+If:
+  PathMatch: .*\.h$
+CompileFlags:
+  Add:
+    - '-xc-header'
+    - '-std=gnu99'
+    - '-isystem'
+    - 'C:/Users/atroie/AppData/Local/Keil_v5/ARM/ARMCLANG/include'
+---
+If:
+  PathMatch: .*\.(cpp|cc|cxx|hpp|hh|hxx)$
+CompileFlags:
+  Add:
+    - '-std=gnu++17'
+    - '-D__ARMCOMPILER_LIBCXX=1'
+    - '-D__ARMCOMPILER_VERSION=6240000'
+    - '-isystem'
+    - 'C:/Users/atroie/AppData/Local/Keil_v5/ARM/ARMCLANG/include/libcxx'
+    - '-isystem'
+    - 'C:/Users/atroie/AppData/Local/Keil_v5/ARM/ARMCLANG/include'
+---
+If:
+  PathMatch: .*_(hal|ll)_.*\.h$
+CompileFlags:
+  Add:
+    - '-UUSE_HAL_DRIVER'
+---
+If:
+  PathMatch: (.*/)?([Dd]rivers|[Mm]iddlewares|CMSIS|cmsis)/.*
+Diagnostics:
+  Suppress: '*'
