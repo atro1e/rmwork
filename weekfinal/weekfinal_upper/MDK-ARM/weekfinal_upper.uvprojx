@@ -551,6 +551,21 @@
               <FileType>1</FileType>
               <FilePath>../Core/Src/bsp_oled.c</FilePath>
             </File>
+            <File>
+              <FileName>bsp_lm75a.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/bsp_lm75a.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_key.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/bsp_key.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_ui.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/app_ui.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

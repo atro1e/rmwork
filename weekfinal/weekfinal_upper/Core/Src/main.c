@@ -25,7 +25,10 @@
 #include "gpio.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "bsp_oled.h"
+#include "bsp_lm75a.h"
 
+#include <stdio.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -46,7 +49,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+int16_t raw;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -95,7 +98,28 @@ int main(void)
   MX_I2C2_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
+  OLED_Init();
+  HAL_Delay(150);
+  OLED_BufClear();
+  OLED_BufShowString8x16(0, 0, "Hello OLED", 0);
+  OLED_BufShowString6x8(3, 0, "Invert Test", 1);
+  OLED_Refresh();
+  HAL_Delay(1000); // 先看 1 秒开机画面
 
+  while (1)
+  {
+    float temp;
+    char buf[16];
+    if (LM75A_ReadRaw(&raw) == HAL_OK) {
+      temp = LM75A_RawToFloat(raw);
+      snprintf(buf, sizeof(buf), "Temp: %.1f C", temp);
+
+      OLED_BufClear();
+      OLED_BufShowString8x16(0, 0, buf, 0);
+      OLED_Refresh();
+    }
+    HAL_Delay(300);
+  }
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -111,6 +135,7 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
