@@ -72,6 +72,7 @@ typedef enum{
     KEY_SELECT  = 0,
     KEY_CONFIRM = 1,
     KEY_BACK    = 2,
+    ///////////////////////有效的就是前三个 最后一个是按键总数
     KEY_COUNT   = 3
 }KeyId_t;
 

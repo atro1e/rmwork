@@ -74,7 +74,7 @@ void OLED_Init(void) {
   OLED_Clear(); // 清除刚上电时候的随机噪点
 }
 
-///在(page,col)画单个大小为8*16的字符ch(使用缓存版)
+///在(page,col)画单个大小为8*16的字符ch(使用缓存版),1使用反白
 void OLED_BufShowChar8x16(uint8_t page, uint8_t col, char ch, uint8_t invert) {
     if (page > 6 || col > 120 || ch < ' ' || ch > '~') { return; }
     uint8_t idx = (uint8_t)(ch - ' ');
@@ -90,7 +90,7 @@ void OLED_BufShowChar8x16(uint8_t page, uint8_t col, char ch, uint8_t invert) {
     }
 }
 
-///在(page,col)画大小为8*16的字符串str(使用缓存版)
+///在(page,col)画大小为8*16的字符串str(使用缓存版),1使用反白
 void OLED_BufShowString8x16(uint8_t page, uint8_t col, const char *str, uint8_t invert) {
     uint8_t i = 0;
     while (str[i] != '\0') {
