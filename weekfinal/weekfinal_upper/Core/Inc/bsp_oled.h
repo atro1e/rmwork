@@ -14,7 +14,7 @@ void OLED_Init(void);
 void OLED_ShowChar8x16(uint8_t page, uint8_t col, char ch);
 void OLED_ShowString8x16(uint8_t page, uint8_t col, const char *str);
 
-/* 1KB 本地显存缓存函数（在 bsp_oled.c 补齐实现后即可直接调用） */
+/* 1KB 本地显存缓存函数 */
 void OLED_BufClear(void);
 void OLED_BufDrawPixel(uint8_t x, uint8_t y, uint8_t on);
 void OLED_BufShowChar8x16(uint8_t page, uint8_t col, char ch, uint8_t invert);

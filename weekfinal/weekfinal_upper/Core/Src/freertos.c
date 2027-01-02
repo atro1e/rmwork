@@ -22,13 +22,13 @@
 #include "task.h"
 #include "main.h"
 #include "cmsis_os.h"
-#include "bsp_key.h"
-#include "bsp_lm75a.h"
-#include "app_ui.h"
-
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "app_proto.h"
+#include "bsp_oled.h"
+#include "bsp_key.h"
+#include "bsp_lm75a.h"
+#include "app_ui.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -205,8 +205,9 @@ void StartLinkRxTask(void *argument)
 void StartUiTask(void *argument)
 {
     /* USER CODE BEGIN StartUiTask */
-    /* Infinite loop */
-    for (;;) {
+        /* Infinite loop */
+        for (;;)
+    {
         UI_TaskLoop();
         osDelay(1);
     }

@@ -26,14 +26,6 @@ static float s_f3_shown_temp = 0.0f;
 /// 三个一级子菜单 名字 字面串的 数组
 static const char *s_main_names[3] = {"1.Live Temp", "2.Flash Log", "3.PC Upload"};
 
-/*
-建议放在 UI_TaskLoop() 开头执行（或者改成 static 私有函数在 UI_TaskLoop() 里调）
-不要把它暴露出去在 main.c 里调。
-因为 main.c 执行时 FreeRTOS 调度器（osKernelStart()）还没启动，系统的毫秒心跳还没开始跑；
-直接把 s_last_sec_tick = osKernelGetTickCount(); 放在 UI_TaskLoop() 进 for(;;) 之前的初始化区里（和 OLED_Init()
-放一起），既能保证系统时钟已经跑起来了，又不用在 app_ui.h 里多加一条声明。
-*/
-
 /// 向UART发送字符串str,硬编码UART1 (哈哈哈硬编码硬编码小菜狗)
 void UART1_SendStr(const char *str)
 {
@@ -130,9 +122,10 @@ static void Page_OnKey(KeyId_t key)
         } else {
             ;
         }
+    break;
     }
 
-    default: 
+    default:
         break;
     }
 }
@@ -144,29 +137,99 @@ static void Page_Draw(void)
     switch (s_cur_page) {
     case PAGE_MAIN_MENU:
         ////静态元素区
-        //中央大字
-        for (uint8_t i = 0; i < 3; i++){
-            char str[30] = {0};
-            snprintf(str, sizeof(str), "%s",s_main_names[i]);
-            OLED_BufShowString8x16(2 * i,20,str,0);
+        // 中央大字
+        for (uint8_t i = 0; i < 3; i++) {
+            OLED_BufShowString8x16(2 * i, 20, s_main_names[i], 0);
         }
-        //右下角的选项小字 "SEL:Move  OK:Enter"
-        OLED_BufShowString6x8(7,56,"SEL:Move  OK:Enter", 0);
+        // 右下角的选项小字 "SEL:Move  OK:Enter"
+        OLED_BufShowString6x8(7, 20, "SEL:Move  OK:Enter", 0);
 
         ////动态元素区
-        //中央大字前的光标
-        OLED_BufShowChar8x16(s_main_cursor * 2, 8, '>', 1);
-
+        // 中央大字前的光标
+        OLED_BufShowChar8x16(s_main_cursor * 2, 8, '>', 0);
         break;
-    case PAGE_FUNC1_LIVE:
-        ///静态元素区:
-        //左上角 Live Temp
-        OLED_BufShowString8x16(0, 0, "Live Temp", 0);
-        //右下角的选项小字 "SEL:Move  OK:Enter"
-        OLED_BufShowString6x8(7,56,"SEL:Move  OK:Enter", 0);
 
-        //
+    case PAGE_FUNC1_LIVE:
+        /// 静态元素区:
+        // 左上角 Live Temp
+        OLED_BufShowString8x16(0, 0, "Live Temp", 0);
+        // 右下角的选项小字 "OK:Pause  BACK:Exit"
+        OLED_BufShowString6x8(7, 14, "OK:Pause  BACK:Exit", 0);
+
+        ////动态元素区
+        // 居中的温度
+        char strPage2_1[16];
+        snprintf(strPage2_1, sizeof(strPage2_1), "%.2f C", s_f1_shown_temp);
+        OLED_BufShowString8x16(2, 36, strPage2_1, 0);
+
+        // 冻结温度变化标识
+        if (s_f1_paused == 1) {
+            OLED_BufShowString6x8(0, 92, "freeze", 1);
+        }
+        break;
+    case PAGE_FUNC3_UPLOAD:
+        ////静态元素区
+        // 右下角的选项小字 "BACK:Stop & Exit"
+        OLED_BufShowString6x8(6, 32, "BACK:Stop & Exit", 0);
+
+        ////动态元素区
+        // 左上角的剩余时间
+        char strPage3_1[16];
+        snprintf(strPage3_1, sizeof(strPage3_1), "Time Left:%d", s_f3_left);
+        OLED_BufShowString8x16(0, 0, strPage3_1, 0);
+
+        // 中间的实时温度
+        char strPage3_2[16];
+        snprintf(strPage3_2, sizeof(strPage3_2), "%.2f C", s_f3_shown_temp);
+        OLED_BufShowString8x16(2, 36, strPage3_2, 0);
+        break;
+    default:
+        break;
     }
 
     OLED_Refresh();
+}
+
+void UI_TaskLoop(void)
+{
+    OLED_Init();
+    s_last_sec_tick = osKernelGetTickCount();
+
+    while (1) {
+        // 判断消息队列里有没有传来按键消息
+        KeyId_t key;
+        if (osMessageQueueGet(keyQueueHandle, &key, NULL, 50) == osOK) { // 来了一个按键
+            Page_OnKey(key);                                             // 状态机决定执行对应页面对应key的操作
+        }
+
+        // 1秒的节拍器:负责"任务一每秒刷新一次"与"任务三倒数10个数"
+        if ((uint32_t)(osKernelGetTickCount() - s_last_sec_tick) >= 1000) { // 一秒的时间到了
+            s_last_sec_tick += 1000;
+
+            // 按需渲染:在页面啥就干页面啥的活,还有优化的效果
+            if (s_cur_page == PAGE_FUNC1_LIVE) {
+                if (s_f1_paused == 0) {
+                    TempData_t tempLoop = UI_ReadTempSnapshot();
+                    s_f1_shown_temp = tempLoop.cur_temp; // 更新温度
+                    s_need_draw = 1;                     // 标志位置1,以使屏幕更新
+                }
+            } else if (s_cur_page == PAGE_FUNC3_UPLOAD) {
+                TempData_t tempLoop = UI_ReadTempSnapshot();
+                s_f3_shown_temp = tempLoop.cur_temp; // 更新温度
+                char strLoop[36];
+                snprintf(strLoop, sizeof(strLoop), "Temperature:%f\n", tempLoop.cur_temp);
+                HAL_UART_Transmit(&huart1, ((uint8_t *)strLoop), strlen(strLoop), 100);
+                s_f3_left--;
+                if (s_f3_left == 0) {
+                    Page_Enter(PAGE_MAIN_MENU);
+                }
+                s_need_draw = 1;
+            }
+        }
+
+        if (s_need_draw == 1) {
+            Page_Draw();
+            s_need_draw = 0;
+        }
+    }
 }

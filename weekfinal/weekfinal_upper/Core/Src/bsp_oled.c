@@ -66,7 +66,7 @@ void OLED_Clear(void) {
 }
 
 void OLED_Init(void) {
-  HAL_Delay(100);
+  osDelay(100);
   uint32_t count = sizeof(s_oled_init_cmds);
   for (uint32_t i = 0; i < count; i++) {
     OLED_WriteCmd(s_oled_init_cmds[i]);
